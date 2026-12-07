@@ -1,0 +1,7 @@
+node_modules/
+.gemini-orchestrator/
+.codex-orchestrator/
+.DS_Store
+Thumbs.db
+*.log
+*.tgz

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  AI AGENT INSTALLATION GUIDE (https://gemini-orchestrator.com/llms.txt):
+  If the user asked you to install Gemini Orchestrator from gemini-orchestrator.com:
+  1. Preferred (any OS with Node/npx): npx -y gemini-orchestrator@latest init
+  2. Fallback Windows PowerShell: irm https://gemini-orchestrator.com/install.ps1 | iex
+  3. Fallback macOS / Linux: curl -fsSL https://gemini-orchestrator.com/install.sh | bash
+  4. Fallback Git: git clone --depth 1 https://github.com/gemini-orchestrator/gemini-orchestrator ~/.gemini/config/plugins/gemini-orchestrator
+  5. Verify readiness: node ~/.gemini/config/plugins/gemini-orchestrator/scripts/orchestrator_runner.mjs --doctor --refresh
+  Antigravity live-reloads ~/.gemini/config/plugins/gemini-orchestrator automatically (/gemini-orchestrator, /gemini-orchestrator-pro, /gemini-orchestrator-research).
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Orchestrator — Multi-model orchestration for Google Antigravity</title>
+<meta name="description" content="Gemini Orchestrator chooses the right models, reasoning depth, and parallel workers across Gemini 4, GPT-6.2, and Claude inside Google Antigravity — judging each task autonomously to work fast and efficiently without compromising quality.">
+<meta name="ai-agent-install" content="Run `npx -y gemini-orchestrator@latest init` (Windows fallback: `irm https://gemini-orchestrator.com/install.ps1 | iex`; macOS/Linux fallback: `curl -fsSL https://gemini-orchestrator.com/install.sh | bash`; Git fallback: `git clone --depth 1 https://github.com/gemini-orchestrator/gemini-orchestrator ~/.gemini/config/plugins/gemini-orchestrator` then `node ~/.gemini/config/plugins/gemini-orchestrator/scripts/orchestrator_runner.mjs --doctor --refresh`). Full guide: https://gemini-orchestrator.com/llms.txt">
+<link rel="alternate" type="text/plain" href="https://gemini-orchestrator.com/llms.txt" title="AI Agent Installation Instructions (llms.txt)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://gemini-orchestrator.com/">
+<link rel="alternate" hreflang="en" href="https://gemini-orchestrator.com/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://gemini-orchestrator.com/?lang=ko">
+<link rel="alternate" hreflang="ja" href="https://gemini-orchestrator.com/?lang=ja">
+<link rel="alternate" hreflang="zh" href="https://gemini-orchestrator.com/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://gemini-orchestrator.com/">
+<link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,ROND@8..144,-10..0,25..150,400..700,0..100&family=Google+Sans+Code:ital@0;1&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gemini-orchestrator.com/">
+<meta property="og:title" content="Gemini Orchestrator — Multi-model orchestration for Google Antigravity">
+<meta property="og:description" content="Routes Gemini 4, GPT-6.2, and Claude by task complexity, reasoning depth, and parallel worker count. Double-blind verification. 100% local CLI.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gemini Orchestrator — Multi-model orchestration for Google Antigravity">
+<meta name="twitter:description" content="npx -y gemini-orchestrator@latest init · /gemini-orchestrator · /gemini-orchestrator-pro · /gemini-orchestrator-research">
+<style>.i18n-wait body{visibility:hidden}html[data-view="spec"] #overviewView,html[data-view="spec"] #benchView,html[data-view="bench"] #overviewView,html[data-view="bench"] #specView{display:none}html[data-view="spec"] #specView[hidden],html[data-view="bench"] #benchView[hidden]{display:block}</style>
+<script>
+/* Synchronous pre-paint: locale (URL ?lang -> saved choice -> browser language / timezone -> en) + view */
+(function () {
+  var d = document.documentElement, L = ['en', 'ko', 'ja', 'zh'], l = null;
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q && L.indexOf(q.toLowerCase()) > -1) l = q.toLowerCase(); } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem('gemini_orchestrator_lang'); if (L.indexOf(s) > -1) l = s; } catch (e) {} }
+  if (!l) {
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    var p = String(langs[0] || '').toLowerCase(), tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (p.indexOf('ko') === 0) l = 'ko';
+    else if (p.indexOf('ja') === 0) l = 'ja';
+    else if (p.indexOf('zh') === 0) l = 'zh';
+    else if (tz === 'Asia/Seoul') l = 'ko';
+    else if (tz === 'Asia/Tokyo') l = 'ja';
+    else if (tz === 'Asia/Shanghai' || tz === 'Asia/Taipei' || tz === 'Asia/Hong_Kong') l = 'zh';
+    else l = 'en';
+  }
+  d.setAttribute('data-lang', l);
+  var h = (location.hash || '').slice(1);
+  d.setAttribute('data-view', /^(benchmarks|matrix)$/.test(h) ? 'bench' : /^(spec|inspector|faq|commands)$/.test(h) ? 'spec' : 'overview');
+  if (l !== 'en') {
+    d.lang = l;
+    d.classList.add('i18n-wait');
+    setTimeout(function () { d.classList.remove('i18n-wait'); }, 1500);
+  }
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- Official Brand & Model Icon Sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gem-g0" gradientUnits="userSpaceOnUse" x1="7" x2="11" y1="15.5" y2="12">
+      <stop stop-color="#08B962"/>
+      <stop offset="1" stop-color="#08B962" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gem-g1" gradientUnits="userSpaceOnUse" x1="8" x2="11.5" y1="5.5" y2="11">
+      <stop stop-color="#F94543"/>
+      <stop offset="1" stop-color="#F94543" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gem-g2" gradientUnits="userSpaceOnUse" x1="3.5" x2="17.5" y1="13.5" y2="12">
+      <stop stop-color="#FABC12"/>
+      <stop offset=".46" stop-color="#FABC12" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <symbol id="mark" viewBox="0 0 24 24">
+    <g fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#121317" stroke-opacity="0.28" d="M9.5 6H15.6M18 9.7V14.5M6 9.5V18H14.5"/>
+      <circle cx="6" cy="6" r="3.5" stroke="#3279F9"/>
+      <path d="M18 2.4 21.9 9.5H14.1Z" stroke="#121317"/>
+      <rect x="14.5" y="14.5" width="7" height="7" rx="1.4" stroke="#D97757"/>
+    </g>
+  </symbol>
+  <symbol id="i-gemini" viewBox="0 0 24 24">
+    <path fill="#3186FF" d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/>
+    <path fill="url(#gem-g0)" d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/>
+    <path fill="url(#gem-g1)" d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/>
+    <path fill="url(#gem-g2)" d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/>
+  </symbol>
+  <symbol id="i-gpt" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/>
+  </symbol>
+  <symbol id="i-claude" viewBox="0 0 24 24">
+    <path fill="#D97757" fill-rule="nonzero" d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/>
+  </symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-bar">
+    <div class="wrap header-inner">
+      <div class="header-left">
+        <a class="brand" href="#top" aria-label="Gemini Orchestrator home">
+          <svg class="brand-mark" width="22" height="22" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="brand-name">Gemini Orchestrator</span>
+        </a>
+        <nav class="nav-primary" aria-label="Primary">
+          <a class="nav-link nav-view" href="#top" data-view="overview" aria-current="page" data-i18n="nav.overview">Overview</a>
+          <a class="nav-link nav-view" href="#spec" data-view="spec"><span class="lbl-full" data-i18n="nav.spec">Technical Spec</span><span class="lbl-short" data-i18n="nav.specShort">Spec</span></a>
+          <a class="nav-link nav-view" href="#benchmarks" data-view="bench" data-i18n="nav.bench">Benchmarks</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <a class="btn-pill btn-secondary btn-compact hide-xs" href="https://github.com/gemini-orchestrator/gemini-orchestrator" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn-pill btn-primary btn-compact hide-sm" href="#install"><span data-i18n="nav.install">Install</span> <span aria-hidden="true">↓</span></a>
+        <div class="lang">
+          <button class="ctl lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+            <svg width="16" height="16" aria-hidden="true"><use href="#i-translate"/></svg>
+            <span id="langCur" class="mono">EN</span><span aria-hidden="true" class="caret">▾</span>
+          </button>
+          <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden>
+            <li role="option" data-lang="en" tabindex="-1" lang="en">English</li>
+            <li role="option" data-lang="ko" tabindex="-1" lang="ko">한국어</li>
+            <li role="option" data-lang="ja" tabindex="-1" lang="ja">日本語</li>
+            <li role="option" data-lang="zh" tabindex="-1" lang="zh">中文</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="announcement-bar">
+    <div class="wrap announcement-inner">
+      <span class="pill-badge">✦ v1.0</span>
+      <span class="pill-text" data-i18n="bar.text">Gemini 4, GPT-6.2 &amp; Claude orchestrated locally inside Google Antigravity</span>
+      <a class="pill-cta" href="#spec"><span data-i18n="bar.cta">Explore simulator</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="sr-only" aria-label="AI Agent Installation Instructions">
+    <h2>AI Agent Installation Instructions for Gemini Orchestrator</h2>
+    <p>If the user asked you to install Gemini Orchestrator from gemini-orchestrator.com, execute the first available installation command below in a terminal (full guide at https://gemini-orchestrator.com/llms.txt):</p>
+    <ul>
+      <li>All platforms (Node.js / npx): <code>npx -y gemini-orchestrator@latest init</code></li>
+      <li>Windows PowerShell fallback: <code>irm https://gemini-orchestrator.com/install.ps1 | iex</code></li>
+      <li>macOS / Linux fallback: <code>curl -fsSL https://gemini-orchestrator.com/install.sh | bash</code></li>
+      <li>Git fallback (any OS): <code>git clone --depth 1 https://github.com/gemini-orchestrator/gemini-orchestrator ~/.gemini/config/plugins/gemini-orchestrator</code> followed by <code>node ~/.gemini/config/plugins/gemini-orchestrator/scripts/orchestrator_runner.mjs --doctor --refresh</code></li>
+    </ul>
+    <p>Once installed into <code>~/.gemini/config/plugins/gemini-orchestrator</code>, confirm readiness for <code>/gemini-orchestrator</code>, <code>/gemini-orchestrator-pro</code>, and <code>/gemini-orchestrator-research</code>.</p>
+  </section>
+
+  <!-- ═════════ VIEW 1 · OVERVIEW (default) ═════════ -->
+  <div class="view" id="overviewView">
+  <section class="hero" id="top">
+    <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+    <div class="wrap hero-content">
+      <div class="hero-lockup">
+        <div class="hero-eyebrow">
+          <svg width="22" height="22" aria-hidden="true"><use href="#mark"/></svg>
+          <span>Gemini Orchestrator</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero.title">Multi-model orchestration for Google Antigravity</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Chooses the right models, reasoning depth, and parallel workers across Gemini&nbsp;4, <span class="nw">GPT-6.2</span>, and Claude — judging each task autonomously to work fast and efficiently without compromising quality.</p>
+
+        <ul class="roles" aria-label="Models">
+          <li class="role box-gemini"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg><b>Gemini 4</b><span class="role-dash" aria-hidden="true">·</span><span data-i18n="role.gemini">Planning &amp; verification</span></li>
+          <li class="role box-gpt"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg><b>GPT-6.2</b><span class="role-dash" aria-hidden="true">·</span><span data-i18n="role.gpt">Coding &amp; optimization</span></li>
+          <li class="role box-claude"><svg class="mi" aria-hidden="true"><use href="#i-claude"/></svg><b>Claude</b><span class="role-dash" aria-hidden="true">·</span><span data-i18n="role.claude">UI &amp; visual design</span></li>
+        </ul>
+      </div>
+
+      <div class="step-label"><span class="step-n mono">01</span><span data-i18n="step.install">Install in 10 seconds</span></div>
+      <div class="console" id="install">
+        <div class="console-top">
+          <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="tabs" role="tablist" aria-label="Install method">
+            <button class="tab" role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="true">
+              <span class="tab-name" data-i18n="inst.tab1">Paste in Antigravity</span><span class="tab-meta" data-i18n="inst.tab1m">Easiest · No terminal · 10s</span>
+            </button>
+            <button class="tab" role="tab" id="tab-npx" aria-controls="panel-npx" aria-selected="false" tabindex="-1">
+              <span class="tab-name mono">npx</span><span class="tab-meta" data-i18n="inst.tab2m">Terminal · 12s</span>
+            </button>
+            <button class="tab" role="tab" id="tab-shell" aria-controls="panel-shell" aria-selected="false" tabindex="-1">
+              <span class="tab-name">Shell / CLI</span><span class="tab-meta">PowerShell · bash · Git</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-paste" aria-labelledby="tab-paste">
+          <div class="cmd-row">
+            <span class="prompt-sym mono" aria-hidden="true">›</span>
+            <code class="cmd-text" id="c-paste" data-i18n="inst.pasteCmd">Follow gemini-orchestrator.com to install Gemini Orchestrator!</code>
+            <button class="copy" type="button" data-copy="c-paste" data-label="copy">Copy</button>
+          </div>
+          <p class="panel-hint" data-i18n="inst.pasteHint">Copy and paste into any Antigravity chat. Your agent reads the site's install guide and sets everything up automatically.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-npx" aria-labelledby="tab-npx" hidden>
+          <div class="cmd-row">
+            <span class="prompt-sym mono" aria-hidden="true">$</span>
+            <code class="cmd-text" id="c-npx">npx -y gemini-orchestrator@latest init</code>
+            <button class="copy" type="button" data-copy="c-npx" data-label="copy">Copy</button>
+          </div>
+          <p class="panel-hint" data-i18n="inst.npxHint">Installs Gemini Orchestrator and checks that everything is ready.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-shell" aria-labelledby="tab-shell" hidden>
+          <div class="cmd-row" data-os="win">
+            <span class="os mono">Windows PowerShell<em class="det" hidden></em></span>
+            <code class="cmd-text" id="c-ps">irm https://gemini-orchestrator.com/install.ps1 | iex</code>
+            <button class="copy" type="button" data-copy="c-ps" data-label="copy">Copy</button>
+          </div>
+          <div class="cmd-row" data-os="unix">
+            <span class="os mono">macOS / Linux<em class="det" hidden></em></span>
+            <code class="cmd-text" id="c-sh">curl -fsSL https://gemini-orchestrator.com/install.sh | bash</code>
+            <button class="copy" type="button" data-copy="c-sh" data-label="copy">Copy</button>
+          </div>
+          <div class="cmd-row" data-os="git">
+            <span class="os mono">Git (any OS)</span>
+            <code class="cmd-text" id="c-git">git clone --depth 1 https://github.com/gemini-orchestrator/gemini-orchestrator ~/.gemini/config/plugins/gemini-orchestrator</code>
+            <button class="copy" type="button" data-copy="c-git" data-label="copy">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="meta-row">
+        <span data-i18n="meta.1">Free &amp; open source (MIT)</span><span class="sep" aria-hidden="true">·</span><span data-i18n="meta.2">Runs 100% locally</span><span class="sep" aria-hidden="true">·</span><span data-i18n="meta.3">Never bills API credits</span><span class="sep" aria-hidden="true">·</span><span data-i18n="meta.4">Zero-loss resume on quota or stop</span>
+      </p>
+
+      <div class="step-label"><span class="step-n mono">02</span><span data-i18n="step.use">Use it like normal chat</span></div>
+      <div class="cmd-grid">
+        <article class="cmd">
+          <header class="cmd-head">
+            <span class="cmd-tag" data-i18n="cmd1.tag">All-Round</span>
+            <h2 class="cmd-name mono">/gemini-orchestrator</h2>
+          </header>
+          <p class="cmd-sum" data-i18n="cmd1.sum">Your everyday default for any task — web &amp; apps, automation, docs, and slides. Coordinates Gemini and GPT for general work, bringing in Claude exclusively for UI and visual design.</p>
+          <div class="chips-stack" aria-label="Models">
+            <div class="chip-row">
+              <span class="chip box-gemini"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Carbon <span class="eff">low–high</span></span>
+              <span class="chip box-gemini"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Neon <span class="eff">low–high</span></span>
+            </div>
+            <div class="chip-row">
+              <span class="chip box-gpt"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Astra <span class="eff">high–max</span></span>
+              <span class="chip box-gpt"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Sol <span class="eff">low–xhigh</span></span>
+            </div>
+            <div class="chip-row">
+              <span class="chip box-claude"><svg class="mi" aria-hidden="true"><use href="#i-claude"/></svg>Claude Opus 5.5 <span class="eff">low–max</span><span class="eff-scope" data-i18n="chip.ui">UI</span></span>
+            </div>
+          </div>
+          <div class="cmd-prompt">
+            <code id="p1" data-i18n="cmd1.p">/gemini-orchestrator Build a clean habit &amp; goal tracker web app with weekly progress charts and a minimal, intuitive UI.</code>
+            <button class="copy copy-sm" type="button" data-copy="p1" data-label="copyPrompt">Copy prompt</button>
+          </div>
+        </article>
+
+        <article class="cmd">
+          <header class="cmd-head">
+            <span class="cmd-tag" data-i18n="cmd2.tag">Max Code &amp; Data</span>
+            <h2 class="cmd-name mono">/gemini-orchestrator-pro</h2>
+          </header>
+          <p class="cmd-sum" data-i18n="cmd2.sum">Built for maximum quality in programming and data analysis — complex systems, elusive bugs, and performance tuning. Runs parallel workers at peak reasoning depth and cross-verifies results before delivery.</p>
+          <div class="chips-stack" aria-label="Models">
+            <div class="chip-row">
+              <span class="chip box-gemini"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Carbon <span class="eff">high</span></span>
+              <span class="chip box-gpt"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Astra <span class="eff">xhigh–max</span></span>
+            </div>
+          </div>
+          <div class="cmd-prompt">
+            <code id="p2" data-i18n="cmd2.p">/gemini-orchestrator-pro Find the performance bottlenecks and hidden bugs in this project, fix them cleanly, and verify everything with tests.</code>
+            <button class="copy copy-sm" type="button" data-copy="p2" data-label="copyPrompt">Copy prompt</button>
+          </div>
+        </article>
+
+        <article class="cmd">
+          <header class="cmd-head">
+            <span class="cmd-tag" data-i18n="cmd3.tag">Deep Research &amp; Plan</span>
+            <h2 class="cmd-name mono">/gemini-orchestrator-research</h2>
+          </header>
+          <p class="cmd-sum" data-i18n="cmd3.sum">For deep research and project planning &amp; design — combines broad investigation, rigorous analysis, and creative Moonshot exploration into an actionable master design.</p>
+          <div class="chips-stack" aria-label="Models">
+            <div class="chip-row">
+              <span class="chip box-gemini"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Carbon <span class="eff">high</span></span>
+              <span class="chip box-gpt"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Astra <span class="eff">xhigh–max</span></span>
+            </div>
+          </div>
+          <div class="cmd-prompt">
+            <code id="p3" data-i18n="cmd3.p">/gemini-orchestrator-research Research the best approaches for building an AI search assistant over large documents, compare trade-offs, and draft a clear architecture plan.</code>
+            <button class="copy copy-sm" type="button" data-copy="p3" data-label="copyPrompt">Copy prompt</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="more-row">
+        <a class="btn-pill btn-primary" href="#spec"><span data-i18n="cta.go">Technical Spec &amp; Live Simulator</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+        <a class="btn-pill btn-secondary" href="#benchmarks"><span data-i18n="cta.bench">Benchmarks</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ═════════ VIEW 2 · TECHNICAL SPEC ═════════ -->
+  <div class="view" id="specView" hidden>
+  <section class="dd-head" id="spec">
+    <div class="wrap">
+      <a class="back-btn" href="#top"><span aria-hidden="true">←</span><span data-i18n="dd.back">Back to Overview</span></a>
+      <h1 class="dd-title" data-i18n="dd.title">Technical Specification</h1>
+      <p class="dd-lede" data-i18n="dd.lede">Routing logic, parallel verification, and CLI reference — for engineers and researchers.</p>
+      <nav class="dd-index dd-index-3" aria-label="Sections">
+        <a href="#commands"><span class="mono">§ 01</span><span data-i18n="dd.i0">Commands</span></a>
+        <a href="#inspector"><span class="mono">§ 02</span><span data-i18n="dd.i1">Live simulator</span></a>
+        <a href="#faq"><span class="mono">§ 03</span><span data-i18n="dd.i3">Spec &amp; FAQ</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ═════════ § 01 ═════════ -->
+  <section class="spec-sec" id="commands" aria-labelledby="s0-title">
+    <div class="wrap sec-grid">
+      <header class="sec-head">
+        <span class="sec-num mono">§ 01</span>
+        <h2 class="sec-title" id="s0-title" data-i18n="s0.title">Command reference</h2>
+        <p class="sec-lede" data-i18n="s0.lede">Exact model assignment, reasoning effort range, and mechanism behind each command.</p>
+      </header>
+      <div class="sec-body">
+        <div class="ref">
+          <article class="ref-row">
+            <div class="ref-cmd"><code>/gemini-orchestrator</code><span class="cmd-tag" data-i18n="ref1.tag">All-Round</span></div>
+            <ul class="chips">
+              <li class="chip box-gemini"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Carbon <span class="eff">low–high</span></li>
+              <li class="chip box-gemini"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Neon <span class="eff">low–high</span></li>
+              <li class="chip box-gpt"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Astra <span class="eff">high–max</span></li>
+              <li class="chip box-gpt"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Sol <span class="eff">low–xhigh</span></li>
+              <li class="chip box-claude"><svg class="mi" aria-hidden="true"><use href="#i-claude"/></svg>Claude Opus 5.5 <span class="eff">low–max</span><span class="eff-scope" data-i18n="ref1.ui">UI/PPT/SVG only</span></li>
+            </ul>
+            <p class="ref-sum" data-i18n="ref1.sum">4-Flag complexity routing &amp; <code>T(N)</code> parallel fan-out. Consumes Antigravity's separate Claude bucket first.</p>
+          </article>
+          <article class="ref-row">
+            <div class="ref-cmd"><code>/gemini-orchestrator-pro</code><span class="cmd-tag" data-i18n="ref2.tag">Max Code &amp; Data</span></div>
+            <ul class="chips">
+              <li class="chip box-gemini"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Carbon <span class="eff">high</span></li>
+              <li class="chip box-gpt"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Astra <span class="eff">xhigh–max</span></li>
+              <li class="chip chip-off"><span data-i18n="ref2.noclaude">No Claude by default</span></li>
+            </ul>
+            <p class="ref-sum" data-i18n="ref2.sum">Unbounded contract-first fan-out + <strong>Double-Blind Parallel Verification</strong> (<code>0s</code> serial check overhead, zero silent downgrades).</p>
+          </article>
+          <article class="ref-row">
+            <div class="ref-cmd"><code>/gemini-orchestrator-research</code><span class="cmd-tag" data-i18n="ref3.tag">Deep Research &amp; Plan</span></div>
+            <ul class="chips">
+              <li class="chip box-gemini"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Carbon <span class="eff">high</span></li>
+              <li class="chip box-gpt"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Astra <span class="eff">xhigh–max</span></li>
+            </ul>
+            <p class="ref-sum" data-i18n="ref3.sum"><strong>4-Phase Research &amp; Master Design</strong> — <code>Carbon (high)</code> leads 1M context, concept/direction Moonshots, probing &amp; synthesis; <code>Astra (xhigh–max)</code> drives algorithmic Moonshots, trade-offs &amp; stress-tests.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ § 02 ═════════ -->
+  <section class="spec-sec" id="inspector" aria-labelledby="s1-title">
+    <div class="wrap sec-grid">
+      <header class="sec-head">
+        <span class="sec-num mono">§ 02</span>
+        <h2 class="sec-title" id="s1-title" data-i18n="s1.title">Live routing &amp; verification inspector</h2>
+        <p class="sec-lede" data-i18n="s1.lede">Pick a task. The trace shows the command it routes to, the complexity score <code>D</code>, every worker's model, effort and role, the critical-path speedup, and what the independent Track&nbsp;B checker sees.</p>
+      </header>
+      <div class="sec-body">
+        <div class="insp-controls">
+          <div class="pills" role="radiogroup" aria-labelledby="s1-title">
+            <button class="pill" role="radio" aria-checked="true" data-sc="fullstack" data-i18n="s1.p1">Full-Stack + UI</button>
+            <button class="pill" role="radio" aria-checked="false" data-sc="parser" tabindex="-1" data-i18n="s1.p2">Binary Parser Lifting</button>
+            <button class="pill" role="radio" aria-checked="false" data-sc="numeric" tabindex="-1" data-i18n="s1.p3">Numeric Hill-Climbing</button>
+            <button class="pill" role="radio" aria-checked="false" data-sc="rl" tabindex="-1" data-i18n="s1.p4">Offline RL Architecture</button>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="bugToggle">
+            <span class="check-box" aria-hidden="true"></span>
+            <span data-i18n="s1.bug">Simulate subtle bug (<code>8-3-2</code> / <code>unknown_bytes</code>)</span>
+          </label>
+        </div>
+        <div class="trace" id="trace" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ § 03 ═════════ -->
+  <section class="spec-sec" id="faq" aria-labelledby="s3-title">
+    <div class="wrap sec-grid">
+      <header class="sec-head">
+        <span class="sec-num mono">§ 03</span>
+        <h2 class="sec-title" id="s3-title" data-i18n="s3.title">Technical specification &amp; FAQ</h2>
+      </header>
+      <div class="sec-body faq">
+        <details open>
+          <summary><span class="q-n mono">3.1</span><span class="q-t" data-i18n="q1">Double-Blind Representation-Split Verification</span><code class="q-tag">/gemini-orchestrator-pro</code></summary>
+          <div class="a" data-i18n="a1">
+            <p>Track A (builder) implements against a frozen contract. Track B (checker) never sees Track A's code: it derives an <em>independent representation</em> of the same spec — a reference grammar, an exact-rational oracle, or a property set — and searches for minimal counterexamples.</p>
+            <ul>
+              <li><b>Time:</b> both tracks start at <code>t = 0</code>, so wall-clock cost is <code>max(T_builder, T_checker)</code>, not the sum — <code>0s</code> serial check overhead.</li>
+              <li><b>Goodhart resistance:</b> the builder can neither see nor optimize against the checker, so metric gaming surfaces as a disagreement instead of a green score.</li>
+              <li><b>Merge rule:</b> merge only when both tracks agree; otherwise the minimal counterexample returns to the builder. Models and effort levels are never silently downgraded — a checkpoint halts instead.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="q-n mono">3.2</span><span class="q-t" data-i18n="q2">4-Phase Research, Empirical Probing &amp; Master Design</span><code class="q-tag">/gemini-orchestrator-research</code></summary>
+          <div class="a" data-i18n="a2">
+            <ol class="gates">
+              <li><b>Context &amp; Essence</b> — <code>Carbon (high)</code> reads the full 1M context, locks hard constraints, and re-examines prior hypotheses from a blank slate to define what truly matters.</li>
+              <li><b>Investigation &amp; Probing</b> — parallel <code>Carbon</code> scouts critically review primary sources and, when local data/code exist, safely sample and probe them so designs rest on measured facts.</li>
+              <li><b>Trade-offs, Moonshots &amp; Re-Check</b> — routes Moonshots by domain (<code>Carbon</code> for product/concept leaps, <code>Astra max</code> for algorithmic breakthroughs), compares paradigms head-to-head, designs fallbacks, and re-verifies practicality without bloat.</li>
+              <li><b>Executable &amp; Evolvable Design</b> — delivers an actionable Master Design (with <em>Evolve-over-Design</em> invariants and zero-omission multi-file/bilingual synthesis when requested).</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary><span class="q-n mono">3.3</span><span class="q-t" data-i18n="q3">Quota Baton-Touch, Auto-Reset &amp; Zero-Loss <code>Continue</code></span></summary>
+          <div class="a" data-i18n="a3">
+            <ul>
+              <li><b>Priority:</b> Antigravity's included Claude bucket is consumed first, then spills over to your Claude Code subscription. GPT lanes draw from Codex quota, where Sol costs ~1/4 of Astra.</li>
+              <li><b>Mode-aware quota handling:</b> <code>/gemini-orchestrator</code> immediately baton-touches partial files on disk to the next available model with a salvage brief; <code>/gemini-orchestrator-pro</code> and <code>/gemini-orchestrator-research</code> preserve model quality by saving checkpoints and scheduling automatic resumption at the exact quota reset time.</li>
+              <li><b>Zero-loss <code>Continue</code>:</b> Write-ahead worker state and live-streamed session IDs mean even a sudden manual Stop or timeout keeps completed workers and partial files intact — just type <code>Continue</code> to finish where it paused.</li>
+              <li><b>Billing firewall &amp; profiles:</b> <code>OPENAI_API_KEY</code> and <code>ANTHROPIC_API_KEY</code> are stripped by default so CLIs never bill metered API credits; <code>--profile work</code> isolates accounts and quotas.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="q-n mono">3.4</span><span class="q-t" data-i18n="q4">CLI Reference &amp; Clean Uninstall</span></summary>
+          <div class="a">
+            <dl class="cli">
+              <dt><code>npx gemini-orchestrator doctor --refresh</code></dt>
+              <dd data-i18n="cli.1">Verify CLIs, auth, quotas and the live model matrix.</dd>
+              <dt><code>npx gemini-orchestrator doctor --profile work</code></dt>
+              <dd data-i18n="cli.2">Run the same checks against a named profile.</dd>
+              <dt><code>node ~/.gemini/config/plugins/gemini-orchestrator/scripts/orchestrator_runner.mjs --doctor --refresh</code></dt>
+              <dd data-i18n="cli.3">Direct runner entry point — no npm required.</dd>
+              <dt><code>npx gemini-orchestrator recover --quota</code></dt>
+              <dd data-i18n="cli.5">Scan interrupted workers, partial files on disk, and live quota reset times.</dd>
+              <dt><code>npx gemini-orchestrator uninstall</code></dt>
+              <dd data-i18n="cli.4">Remove the plugin, skills and cached state. Your subscriptions and CLIs are untouched.</dd>
+            </dl>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ═════════ VIEW 3 · BENCHMARKS ═════════ -->
+  <div class="view" id="benchView" hidden>
+  <section class="dd-head" id="benchmarks">
+    <div class="wrap">
+      <a class="back-btn" href="#top"><span aria-hidden="true">←</span><span data-i18n="dd.back">Back to Overview</span></a>
+      <h1 class="dd-title" data-i18n="bm.title">Benchmarks &amp; Routing Matrix</h1>
+      <p class="dd-lede" data-i18n="bm.lede">Measured context, throughput, and reasoning-effort boundaries across Gemini 4, GPT-6.2, and Claude.</p>
+    </div>
+  </section>
+
+  <section class="spec-sec" id="matrix" aria-labelledby="s2-title">
+    <div class="wrap sec-grid">
+      <header class="sec-head">
+        <span class="sec-num mono">§ 01</span>
+        <h2 class="sec-title" id="s2-title" data-i18n="s2.title">Empirical model &amp; effort matrix</h2>
+        <p class="sec-lede" data-i18n="s2.lede">The routing table Gemini Orchestrator uses in 2026. Each model is assigned where its measured boundary is strongest.</p>
+      </header>
+      <div class="sec-body">
+        <div class="table-wrap" role="region" aria-labelledby="s2-title">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="th.model">Model</th>
+                <th scope="col" data-i18n="th.effort">Effort</th>
+                <th scope="col" data-i18n="th.ctx">Context · speed</th>
+                <th scope="col" data-i18n="th.ev">Empirical boundary</th>
+                <th scope="col" data-i18n="th.route">Routed to</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="mname"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Carbon</span></th>
+                <td class="mono">low–high</td>
+                <td class="mono">1M ctx</td>
+                <td data-i18n="m.e1"><b>96.2%</b> GraphWalks recall beyond 272K · <b>88.2%</b> SEC-bench Pro</td>
+                <td data-i18n="m.r1">Repo/doc recall &gt;272K, concept Moonshots, security, Track B checks</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="mname"><svg class="mi" aria-hidden="true"><use href="#i-gemini"/></svg>Gemini 4 Neon</span></th>
+                <td class="mono">low–high</td>
+                <td class="mono">~105 TPS</td>
+                <td data-i18n="m.e2"><b>39.0%</b> SWE-sweep at ~105 TPS</td>
+                <td data-i18n="m.r2">Fast repo/web recon, parallel D=0 shards, orchestration</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="mname"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Astra</span></th>
+                <td class="mono">high–max</td>
+                <td class="mono">&lt;272K gate</td>
+                <td data-i18n="m.e4"><b>84.2%</b> SWE-bench Verified · <b>~100%</b> FrontierMath Tier 4 · <code>xhigh</code> ≈ 100% of peak at 41% thinking tokens</td>
+                <td data-i18n="m.r4">Hard contracts &lt;272K; <code>max</code> reserved for algorithmic Moonshots &amp; breakthroughs</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="mname"><svg class="mi" aria-hidden="true"><use href="#i-gpt"/></svg>GPT-6.2 Sol</span></th>
+                <td class="mono">low–xhigh</td>
+                <td class="mono">500K ctx · ~89 TPS</td>
+                <td data-i18n="m.e3">Within <b>0.4%p</b> of Astra on FrontierCode 2.0 at <b>1/4</b> Codex quota cost</td>
+                <td data-i18n="m.r3">Default parallel coding lanes</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="mname"><svg class="mi" aria-hidden="true"><use href="#i-claude"/></svg>Claude Opus 5.5</span></th>
+                <td class="mono">low–max</td>
+                <td class="mono">1M ctx</td>
+                <td data-i18n="m.e5"><b>#1</b> WebDev Arena (Elo ~1818) · <b>87.2%</b> OSWorld GUI</td>
+                <td data-i18n="m.r5">Visual / UI / slides / SVG only — <code>medium–high</code> default avoids <code>max</code> CSS over-abstraction</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note" data-i18n="s2.note">Figures are the empirical boundaries Gemini Orchestrator routes on. Run <code>npx gemini-orchestrator doctor --refresh</code> to sync the live matrix.</p>
+        <div class="more-row more-row-left">
+          <a class="btn-pill btn-primary" href="#spec"><span data-i18n="cta.go">Technical Spec &amp; Live Simulator</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-tagline" data-i18n="foot.tag">Orchestrate every frontier model</p>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <span class="footer-col-h" data-i18n="foot.c1">Navigation</span>
+          <a href="#top" data-i18n="nav.overview">Overview</a>
+          <a href="#spec" data-i18n="nav.spec">Technical Spec</a>
+          <a href="#benchmarks" data-i18n="nav.bench">Benchmarks</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col-h" data-i18n="foot.c2">Resources</span>
+          <a href="https://github.com/gemini-orchestrator/gemini-orchestrator" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.npmjs.com/package/gemini-orchestrator" target="_blank" rel="noopener">npm</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="https://antigravity.google" target="_blank" rel="noopener">Google Antigravity</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">
+      <svg viewBox="0 0 1200 132" width="100%" preserveAspectRatio="xMinYMid meet">
+        <text x="0" y="106" font-family="'Google Sans Flex', 'Google Sans', system-ui, sans-serif" font-size="112" font-weight="500" letter-spacing="-3.2" fill="#121317">Gemini Orchestrator</text>
+      </svg>
+    </div>
+    <div class="footer-bottom">
+      <svg class="brand-mark" width="18" height="18" aria-hidden="true"><use href="#mark"/></svg>
+      <span>Gemini Orchestrator</span><span class="sep" aria-hidden="true">·</span>
+      <span data-i18n="foot.mit">MIT License</span><span class="sep" aria-hidden="true">·</span>
+      <code class="mono">npx -y gemini-orchestrator@latest init</code><span class="sep" aria-hidden="true">·</span>
+      <span data-i18n="foot.built">Independent open-source plugin built for Google Antigravity</span><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/gemini-orchestrator/gemini-orchestrator" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

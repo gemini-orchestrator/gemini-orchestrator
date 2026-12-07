@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "gemini-orchestrator",
+  "displayName": "Gemini Orchestrator",
+  "version": "1.0.0",
+  "description": "Multi-model orchestrator uniting Gemini 4 Carbon/Neon, GPT-6.2 Astra/Sol, and Claude Opus 5.5 with double-blind verification and deep master design.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/gemini-orchestrator Build a responsive analytics dashboard with fast parallel backend modules and polished UI",
+    "/gemini-orchestrator-pro Optimize the core parser/algorithm for maximum throughput with double-blind verification",
+    "/gemini-orchestrator-research Deeply investigate sources and local data, compare Moonshot alternatives, and synthesize an actionable master design"
+  ],
+  "author": {
+    "name": "Gemini Orchestrator Contributors",
+    "url": "https://gemini-orchestrator.com"
+  },
+  "homepage": "https://gemini-orchestrator.com",
+  "repository": "https://github.com/gemini-orchestrator/gemini-orchestrator",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "gemini-orchestrator",
+    "orchestrator",
+    "multi-agent",
+    "astra",
+    "codex",
+    "opus",
+    "research",
+    "verification"
+  ]
+}

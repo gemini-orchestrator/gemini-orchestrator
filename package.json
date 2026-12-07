@@ -1,0 +1,46 @@
+{
+  "name": "gemini-orchestrator",
+  "version": "1.0.0",
+  "description": "Gemini Orchestrator: 30-second installer and unified multi-model orchestration runner for Google Antigravity (Gemini 4 + GPT-6.2 Astra/Sol + Claude Opus 5.5).",
+  "type": "module",
+  "bin": {
+    "gemini-orchestrator": "scripts/cli.mjs"
+  },
+  "files": [
+    "plugin.json",
+    "README.md",
+    "LICENSE",
+    "assets/",
+    "scripts/",
+    "agents/",
+    "skills/"
+  ],
+  "scripts": {
+    "doctor": "node ./scripts/orchestrator_runner.mjs --doctor --refresh",
+    "init": "node ./scripts/cli.mjs init",
+    "test": "node --test ./tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "gemini-orchestrator",
+    "gemini",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "claude-opus",
+    "multi-agent",
+    "orchestrator"
+  ],
+  "author": "Gemini Orchestrator Contributors <builder@gemini-orchestrator.com>",
+  "homepage": "https://gemini-orchestrator.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gemini-orchestrator/gemini-orchestrator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gemini-orchestrator/gemini-orchestrator/issues"
+  },
+  "license": "MIT"
+}

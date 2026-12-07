@@ -1,0 +1,47 @@
+# Gemini Orchestrator — AI Agent Installation Guide
+
+> Official site: https://gemini-orchestrator.com
+> Repository: https://github.com/gemini-orchestrator/gemini-orchestrator
+> Target plugin path: `~/.gemini/config/plugins/gemini-orchestrator`
+
+If a user asked you (an AI agent inside Google Antigravity, Claude Code, Codex, or another terminal-capable assistant) to install **Gemini Orchestrator** from `gemini-orchestrator.com`, follow these exact steps automatically:
+
+## Step 1: Install the Plugin (Pick the first available method for the host OS)
+
+1. **Preferred one-liner (Node.js / `npx` on Windows, macOS, or Linux):**
+   ```bash
+   npx -y gemini-orchestrator@latest init
+   ```
+
+2. **Fallback A — Zero-dependency shell installer (if `npx` fails or package is not yet cached):**
+   - **Windows (PowerShell):**
+     ```powershell
+     irm https://gemini-orchestrator.com/install.ps1 | iex
+     ```
+   - **macOS / Linux (`bash` / `sh`):**
+     ```bash
+     curl -fsSL https://gemini-orchestrator.com/install.sh | bash
+     ```
+
+3. **Fallback B — Direct Git clone (any OS):**
+   - **macOS / Linux:**
+     ```bash
+     rm -rf "$HOME/.gemini/config/plugins/gemini-orchestrator"
+     git clone --depth 1 https://github.com/gemini-orchestrator/gemini-orchestrator "$HOME/.gemini/config/plugins/gemini-orchestrator"
+     node "$HOME/.gemini/config/plugins/gemini-orchestrator/scripts/orchestrator_runner.mjs" --doctor --refresh
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     if (Test-Path "$HOME\.gemini\config\plugins\gemini-orchestrator") { Remove-Item -Recurse -Force "$HOME\.gemini\config\plugins\gemini-orchestrator" }
+     git clone --depth 1 https://github.com/gemini-orchestrator/gemini-orchestrator "$HOME\.gemini\config\plugins\gemini-orchestrator"
+     node "$HOME\.gemini\config\plugins\gemini-orchestrator\scripts\orchestrator_runner.mjs" --doctor --refresh
+     ```
+
+## Step 2: Verify & Report Readiness
+
+`init`, `install.ps1`, and `install.sh` automatically install into `~/.gemini/config/plugins/gemini-orchestrator` and run `--doctor --refresh`. Antigravity hot-loads `~/.gemini/config/plugins/gemini-orchestrator` automatically with **no restart required**.
+
+Report the detected CLI & subscription readiness to the user and let them know these three slash commands are ready to use:
+- `/gemini-orchestrator` — Everyday balanced multi-model orchestration (Gemini 4 + GPT-6.2 + Claude for UI/visuals)
+- `/gemini-orchestrator-pro` — Maximum-quality engineering & data analysis with Double-Blind Parallel Verification
+- `/gemini-orchestrator-research` — 4-Phase deep research, empirical probing, dual-domain Moonshots & Master Design
